@@ -6,7 +6,13 @@ Player 1 becomes a DualSense (PS5) or DualShock 4 (PS4). The code is in
 
 ## Buttons and sticks
 
-By position; see the table in the README. ZL/ZR are digital, so L2/R2 are 0 or 255.
+By position by default (see the table in the README). ZL/ZR are digital, so
+L2/R2 are 0 or 255.
+
+**Swap A/B** (off by default, saved as `swap_ab` in `settings.txt`) maps A to
+Cross and B to Circle. The quick menu can change it mid-stream.
+`ABMapping` only affects the state sent to the console. After the quick menu
+closes, each A/B button held down must be released before it can reach the game.
 
 ## Motion
 

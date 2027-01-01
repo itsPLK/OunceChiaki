@@ -83,6 +83,8 @@ void Settings::load()
             sharpening = value;
         else if (key == "low_latency_audio")
             lowLatencyAudio = value != 0;
+        else if (key == "swap_ab")
+            swapAB = value != 0;
         else if (key == "motion")
             motion = value != 0;
         else if (key == "touchpad")
@@ -102,8 +104,13 @@ void Settings::load()
 bool Settings::save() const
 {
     const std::string text = fmt::format("# OunceChiaki settings\nheight={}\nfps={}\n# 0 is Auto\nbitrate={}\n"
-                                         "frame_generation={}\n# 1 FSR 1 upscaling\nupscaling={}\n# FSR sharpening: 0 off, 1 low, 2 medium, 3 high\nsharpening={}\nlow_latency_audio={}\nmotion={}\ntouchpad={}\n# 0 off, 1 weak, 2 normal, 3 strong\nrumble={}\n# 1: stream stats in the log every few seconds\ndebug_log={}\n",
-        height, fps, bitrate, int(frameGeneration), int(upscaling), sharpening, int(lowLatencyAudio), int(motion), int(touchpad), rumble, int(debugLog));
+                                         "frame_generation={}\n# 1 FSR 1 upscaling\nupscaling={}\n"
+                                         "# FSR sharpening: 0 off, 1 low, 2 medium, 3 high\nsharpening={}\n"
+                                         "low_latency_audio={}\nswap_ab={}\nmotion={}\ntouchpad={}\n"
+                                         "# 0 off, 1 weak, 2 normal, 3 strong\nrumble={}\n"
+                                         "# 1: stream stats in the log every few seconds\ndebug_log={}\n",
+        height, fps, bitrate, int(frameGeneration), int(upscaling), sharpening, int(lowLatencyAudio),
+        int(swapAB), int(motion), int(touchpad), rumble, int(debugLog));
     return writeFileSafely(path(), text);
 }
 
@@ -119,6 +126,7 @@ StreamSettings Settings::stream() const
     out.sharpening = sharpening;
     out.bitrate = effectiveBitrate();
     out.adaptiveAudio = !lowLatencyAudio;
+    out.swapAB = swapAB;
     out.motion   = motion;
     out.touchpad = touchpad;
     out.rumble   = rumble;

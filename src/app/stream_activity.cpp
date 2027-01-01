@@ -98,6 +98,7 @@ void StreamActivity::onContentAvailable()
     decoder.start();
     audio.setAdaptive(settings.adaptiveAudio);
     controls.emplace(settings.motion, settings.touchpad);
+    controls->setSwapAB(settings.swapAB);
     if (settings.rumble > 0)
         rumble.emplace();
     startStream();
@@ -363,7 +364,7 @@ void StreamActivity::openMenu()
     stream.setController(idle);
     lastSent = idle;
     if (controls)
-        controls->releaseTouches();
+        controls->suspendForMenu();
     if (rumble)
         rumble->stop();
     if (auto* context = brls::Switch2VulkanContext::current())
@@ -387,6 +388,10 @@ void StreamActivity::openMenu()
             return false;
         micOn = on;
         return true;
+    };
+    actions.swapAB = [this](bool on) {
+        if (controls)
+            controls->setSwapAB(on);
     };
     actions.disconnect = [this](bool sleep) {
         if (!sleep)

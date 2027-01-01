@@ -1,7 +1,5 @@
 #include "controller.hpp"
 
-#include "input_math.hpp"
-
 #include <algorithm>
 #include <chiaki/time.h>
 #include <cstring>
@@ -19,18 +17,21 @@ int16_t axis(float value)
 
 }
 
-ChiakiControllerState mapController(const brls::ControllerState& pad, const SystemButtons& system)
+ChiakiControllerState ControllerInput::mapController(const brls::ControllerState& pad, const SystemButtons& system)
 {
     ChiakiControllerState state;
     chiaki_controller_state_set_idle(&state);
+    const auto buttonsAB = ab.read(pad.buttons[brls::BUTTON_A], pad.buttons[brls::BUTTON_B]);
+    if (buttonsAB.cross)
+        state.buttons |= CHIAKI_CONTROLLER_BUTTON_CROSS;
+    if (buttonsAB.circle)
+        state.buttons |= CHIAKI_CONTROLLER_BUTTON_MOON;
     struct Mapping
     {
         brls::ControllerButton from;
         uint32_t to;
     };
     static constexpr Mapping buttons[] = {
-        { brls::BUTTON_B, CHIAKI_CONTROLLER_BUTTON_CROSS },
-        { brls::BUTTON_A, CHIAKI_CONTROLLER_BUTTON_MOON },
         { brls::BUTTON_Y, CHIAKI_CONTROLLER_BUTTON_BOX },
         { brls::BUTTON_X, CHIAKI_CONTROLLER_BUTTON_PYRAMID },
         { brls::BUTTON_UP, CHIAKI_CONTROLLER_BUTTON_DPAD_UP },
@@ -126,8 +127,15 @@ void ControllerInput::resetMotion()
     brls::Logger::info("Controller: motion origin reset");
 }
 
-void ControllerInput::releaseTouches()
+void ControllerInput::setSwapAB(bool on)
 {
+    ab.swapped = on;
+    brls::Logger::info("Controller: A/B mapped to {}", on ? "Cross/Circle" : "Circle/Cross");
+}
+
+void ControllerInput::suspendForMenu()
+{
+    ab.suspend();
     for (unsigned i = 0; i < fingerCount; i++)
         chiaki_controller_state_stop_touch(&touchState, uint8_t(fingers[i].touchId));
     fingerCount  = 0;

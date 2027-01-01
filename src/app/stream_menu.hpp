@@ -21,6 +21,7 @@ class StreamMenu : public brls::Box
         std::function<void()> back;               // close the menu, back to the game
         std::function<void(bool)> stats;          // show or hide the stream stats
         std::function<bool(bool)> microphone;     // false when it couldn't start
+        std::function<void(bool)> swapAB;
         std::function<void(bool sleep)> disconnect;
     };
 

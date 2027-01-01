@@ -13,6 +13,33 @@
 namespace ounce
 {
 
+// Only the stream sees this layout. Ignore each button held over from the
+// quick menu until it is released, even if the layout changed in the menu.
+class ABMapping
+{
+  public:
+    struct Buttons
+    {
+        bool cross, circle;
+    };
+
+    bool swapped = false;
+
+    void suspend() { waitA = waitB = true; }
+
+    Buttons read(bool a, bool b)
+    {
+        waitA = waitA && a;
+        waitB = waitB && b;
+        a = a && !waitA;
+        b = b && !waitB;
+        return swapped ? Buttons { a, b } : Buttons { b, a };
+    }
+
+  private:
+    bool waitA = false, waitB = false;
+};
+
 // The PlayStation touchpad's coordinates (as chiaki-ng uses them).
 constexpr uint16_t TouchpadMaxX = 1920, TouchpadMaxY = 1079;
 
