@@ -20,6 +20,7 @@ struct Settings
     int sharpening = 0;     // FSR 1 RCAS after EASU: 0 off, 1 low, 2 medium, 3 high
     bool lowLatencyAudio = false; // force the 40 ms audio limit; otherwise it adapts to the network (audio_policy.hpp)
     // Controller
+    bool swapAB = false;
     bool motion   = true; // gyro and accelerometer as the controller's motion
     bool touchpad = true; // the touchscreen as the touchpad
     int rumble    = 1;    // 0 Off, 1 Weak, 2 Normal, 3 Strong (rumbleScale)

@@ -2,6 +2,7 @@
 
 #include "log.hpp"
 #include "settings.hpp"
+#include "swap_ab_cell.hpp"
 
 #include <algorithm>
 #include <borealis/platforms/switch/switch2_vulkan.hpp>
@@ -147,6 +148,8 @@ brls::View* SettingsActivity::createContentView()
     controllerHeader->setMarginTop(30);
     box->addView(controllerHeader);
 
+    box->addView(swapABCell());
+
     auto* motion = new brls::BooleanCell();
     motion->init("Motion controls", settings().motion, [](bool on) {
         settings().motion = on;
@@ -171,7 +174,8 @@ brls::View* SettingsActivity::createContentView()
     auto* controllerNote = new brls::Label();
     controllerNote->setFontSize(16);
     controllerNote->setMarginTop(20);
-    controllerNote->setText("Motion uses the Joy-Cons or Pro Controller as the PlayStation controller's gyro. "
+    controllerNote->setText("Swap A/B sends A as Cross and B as Circle while streaming. "
+                            "Motion uses the Joy-Cons or Pro Controller as the PlayStation controller's gyro. "
                             "Touching the screen moves fingers on the touchpad; a quick tap clicks it (Minus also clicks). "
                             "Rumble follows the game's rumble and, on PS5, its haptics.");
     box->addView(controllerNote);

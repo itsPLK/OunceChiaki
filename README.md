@@ -46,7 +46,10 @@ Once paired, the console appears at the top of the list. Press **A** to stream
 
 ## Controls
 
-The buttons map by position, as on a PlayStation controller.
+The table shows the default layout. To send **Cross (×)** with **A** and
+**Circle (○)** with **B**, enable **Swap A/B** in **Settings → Controller**
+or press **Home** during a stream. The choice applies to all streams and
+leaves OunceChiaki's menus unchanged.
 
 | Switch | PlayStation |
 |---|---|

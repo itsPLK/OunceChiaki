@@ -23,6 +23,45 @@ static bool near(float a, float b) { return std::fabs(a - b) < 1e-3f; }
 
 int main()
 {
+    // By position, B is Cross. Swapping keeps chords and releases intact.
+    ABMapping ab;
+    CHECK(!ab.swapped);
+    for (bool swap : { false, true })
+    {
+        ab.swapped = swap;
+        for (bool a : { false, true })
+            for (bool b : { false, true })
+            {
+                const auto buttons = ab.read(a, b);
+                CHECK(buttons.cross == (swap ? a : b));
+                CHECK(buttons.circle == (swap ? b : a));
+            }
+    }
+
+    // Toggle using A, close with B. Neither held press reaches the game.
+    ab.suspend();
+    ab.swapped = false;
+    auto buttons = ab.read(true, true);
+    CHECK(!buttons.cross && !buttons.circle);
+    buttons = ab.read(false, true);
+    CHECK(!buttons.cross && !buttons.circle);
+    buttons = ab.read(true, true);
+    CHECK(!buttons.cross && buttons.circle);
+    ab.read(false, false);
+    buttons = ab.read(false, true);
+    CHECK(buttons.cross && !buttons.circle);
+
+    // Switch back while A stays down. A fresh B is now Circle.
+    ab.suspend();
+    ab.swapped = true;
+    buttons = ab.read(true, false);
+    CHECK(!buttons.cross && !buttons.circle);
+    buttons = ab.read(true, true);
+    CHECK(!buttons.cross && buttons.circle);
+    ab.read(false, false);
+    buttons = ab.read(true, false);
+    CHECK(buttons.cross && !buttons.circle);
+
     // Touchscreen corners land on the touchpad corners; out of range clamps.
     CHECK(touchpadPoint(0, 0) == Point(0, 0));
     CHECK(touchpadPoint(1279, 719) == Point(1919, 1078));

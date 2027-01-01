@@ -22,6 +22,7 @@ struct StreamSettings
     int sharpening = 0;     // FSR 1 RCAS level, 0 off to 3 high (src/video/rcas.comp)
     int bitrate = 20000; // kbps
     bool adaptiveAudio = true;
+    bool swapAB = false;
     bool motion = true, touchpad = true;
     int rumble  = 1; // rumbleScale: 0 off .. 3 strong
 };

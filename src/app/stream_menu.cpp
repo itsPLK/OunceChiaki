@@ -1,5 +1,7 @@
 #include "stream_menu.hpp"
 
+#include "swap_ab_cell.hpp"
+
 #include <borealis/views/widgets/battery.hpp>
 #include <borealis/views/widgets/wireless.hpp>
 #include <ctime>
@@ -115,6 +117,7 @@ StreamMenu::StreamMenu(Actions given) : brls::Box(brls::Axis::ROW), actions(std:
         }
     });
     list->addView(mic);
+    list->addView(swapABCell(actions.swapAB));
 
     // The screen.
     logBrightness();
